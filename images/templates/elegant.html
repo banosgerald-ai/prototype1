@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elegant Certificate Template</title>
+  <style>
+    @page { size: A4 landscape; margin: 0; }
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1123px;
+      height: 794px;
+      overflow: hidden;
+      background: #f3e8bd;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #21170c;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .certificate {
+      position: relative;
+      width: 1123px;
+      height: 794px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.76), transparent 43%),
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.34), transparent 25%),
+        linear-gradient(135deg, #e0c36a, #fff8d8 18%, #f9edbf 72%, #d9b85c);
+    }
+
+    .certificate::before,
+    .certificate::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .certificate::before {
+      inset: 22px;
+      border: 4px solid rgba(174, 133, 42, 0.78);
+    }
+
+    .certificate::after {
+      inset: 36px;
+      border: 1px solid rgba(188, 151, 63, 0.84);
+    }
+
+    .corner {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-color: #c1973e;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .corner::before,
+    .corner::after {
+      content: "";
+      position: absolute;
+      border: 3px solid rgba(193, 151, 62, 0.84);
+      border-radius: 50%;
+    }
+
+    .corner::before { width: 68px; height: 68px; top: 16px; left: 16px; }
+    .corner::after { width: 36px; height: 36px; top: 32px; left: 32px; }
+    .corner--tl { top: 26px; left: 26px; border-top: 4px solid #c1973e; border-left: 4px solid #c1973e; border-top-left-radius: 18px; }
+    .corner--tr { top: 26px; right: 26px; border-top: 4px solid #c1973e; border-right: 4px solid #c1973e; border-top-right-radius: 18px; }
+    .corner--bl { bottom: 26px; left: 26px; border-bottom: 4px solid #c1973e; border-left: 4px solid #c1973e; border-bottom-left-radius: 18px; }
+    .corner--br { bottom: 26px; right: 26px; border-bottom: 4px solid #c1973e; border-right: 4px solid #c1973e; border-bottom-right-radius: 18px; }
+
+    .ribbon {
+      position: absolute;
+      width: 265px;
+      height: 28px;
+      background: linear-gradient(90deg, rgba(178, 178, 178, 0.68), rgba(255, 255, 255, 0.88), rgba(178, 178, 178, 0.68));
+      transform: rotate(-39deg);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ribbon--top { top: 46px; left: -54px; }
+    .ribbon--bottom { right: -54px; bottom: 68px; }
+
+    .content {
+      position: absolute;
+      inset: 0;
+      text-align: center;
+      z-index: 4;
+    }
+
+    .gov-header {
+      position: absolute;
+      top: 50px;
+      left: 190px;
+      right: 190px;
+      font-size: 17px;
+      line-height: 1.26;
+      color: #24180d;
+    }
+
+    .gov-main {
+      margin-top: 2px;
+      font-size: 24px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .gov-office {
+      margin-top: 2px;
+      font-size: 19px;
+      font-style: italic;
+    }
+
+    .title {
+      position: absolute;
+      top: 164px;
+      left: 0;
+      right: 0;
+      margin: 0;
+      font-size: 58px;
+      line-height: 0.98;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #21170c;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.52);
+    }
+
+    .presented {
+      position: absolute;
+      top: 300px;
+      left: 0;
+      right: 0;
+      font-size: 26px;
+      line-height: 1;
+      font-style: italic;
+    }
+
+    .name-panel {
+      position: absolute;
+      top: 342px;
+      left: 185px;
+      right: 185px;
+      height: 74px;
+      padding: 10px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.88);
+      border-top: 1px solid rgba(206, 179, 112, 0.52);
+      border-bottom: 4px solid rgba(180, 139, 47, 0.78);
+    }
+
+    .name {
+      margin: 0;
+      max-width: 100%;
+      font-size: 50px;
+      line-height: 1;
+      font-style: italic;
+      font-weight: 700;
+      color: #21170c;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .subtitle {
+      position: absolute;
+      top: 446px;
+      left: 80px;
+      right: 80px;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .event-title {
+      position: absolute;
+      top: 506px;
+      left: 90px;
+      right: 90px;
+      font-size: 24px;
+      line-height: 1.12;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .event-highlight {
+      position: absolute;
+      top: 538px;
+      left: 120px;
+      right: 120px;
+      height: 25px;
+      overflow: hidden;
+      font-size: 20px;
+      line-height: 1.2;
+      font-style: italic;
+    }
+
+    .citation {
+      position: absolute;
+      top: 578px;
+      left: 140px;
+      right: 140px;
+      height: 48px;
+      overflow: hidden;
+      font-size: 16px;
+      line-height: 1.35;
+      font-style: italic;
+    }
+
+    .given-line {
+      position: absolute;
+      top: 636px;
+      left: 126px;
+      right: 126px;
+      height: 36px;
+      overflow: hidden;
+      font-size: 15px;
+      line-height: 1.28;
+    }
+
+    .footer {
+      position: absolute;
+      left: 76px;
+      right: 76px;
+      bottom: 56px;
+      display: flex;
+      justify-content: space-between;
+      gap: 34px;
+      align-items: flex-end;
+    }
+
+    .footer-block {
+      width: 31%;
+      text-align: center;
+      color: #24180d;
+    }
+
+    .footer-line {
+      height: 35px;
+      padding: 0 8px 6px;
+      border-bottom: 2px solid rgba(72, 48, 20, 0.9);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1.12;
+      font-weight: 700;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      overflow: hidden;
+    }
+
+    .footer-label {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.12;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="certificate">
+    <div class="corner corner--tl"></div>
+    <div class="corner corner--tr"></div>
+    <div class="corner corner--bl"></div>
+    <div class="corner corner--br"></div>
+    <div class="ribbon ribbon--top"></div>
+    <div class="ribbon ribbon--bottom"></div>
+
+    <div class="content">
+      <div class="gov-header">
+        <div>Republic of the Philippines</div>
+        <div>Province of {{province}}</div>
+        <div class="gov-main">Municipality of {{municipality}}</div>
+        <div class="gov-office">{{office}}</div>
+      </div>
+
+      <h1 class="title">Certificate<br>of Appreciation</h1>
+      <div class="presented">is proudly presented to</div>
+
+      <div class="name-panel">
+        <p class="name">{{name}}</p>
+      </div>
+
+      <div class="subtitle">In grateful recognition and sincere appreciation for serving as a<br>Member of the Board of Judges</div>
+      <div class="event-title">during the {{pageant}}</div>
+      <div class="event-highlight">{{eventHighlightLine}}</div>
+      <div class="citation">{{citation}}</div>
+      <div class="given-line">{{givenLine}}</div>
+
+      <div class="footer">
+        <div class="footer-block">
+          <div class="footer-line">{{chairpersonName}}</div>
+          <div class="footer-label">Pageant Committee Chairperson</div>
+        </div>
+        <div class="footer-block">
+          <div class="footer-line">{{tourismOfficerName}}</div>
+          <div class="footer-label">Tourism Officer</div>
+        </div>
+        <div class="footer-block">
+          <div class="footer-line">{{mayorName}}</div>
+          <div class="footer-label">Municipal Mayor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function fitCertificateText() {
+      const nameElement = document.querySelector('.name');
+      if (nameElement) {
+        let fontSize = parseFloat(window.getComputedStyle(nameElement).fontSize) || 50;
+        while (fontSize > 24 && nameElement.scrollWidth > nameElement.clientWidth) {
+          fontSize -= 1;
+          nameElement.style.fontSize = fontSize + 'px';
+        }
+      }
+
+      const citationElement = document.querySelector('.citation');
+      if (citationElement) {
+        let fontSize = parseFloat(window.getComputedStyle(citationElement).fontSize) || 16;
+        while (fontSize > 12 && citationElement.scrollHeight > citationElement.clientHeight) {
+          fontSize -= 1;
+          citationElement.style.fontSize = fontSize + 'px';
+        }
+      }
+    }());
+  </script>
+</body>
+</html>

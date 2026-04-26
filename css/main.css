@@ -1,0 +1,209 @@
+:root {
+  --bg-ink: #54412d;
+  --bg-charcoal: #71583d;
+  --bg-panel: rgba(255, 255, 255, 0.84);
+  --bg-soft: #fffaf2;
+  --gold: #d7b067;
+  --gold-soft: #edd7a0;
+  --gold-deep: #b2873f;
+  --rose-soft: #f4d8dc;
+  --rose-deep: #cc9aa4;
+  --text-dark: #3d2f24;
+  --text-muted: #8d775f;
+  --white: #ffffff;
+  --danger: #bf5f67;
+  --shadow-lg: 0 20px 48px rgba(153, 120, 81, 0.14);
+  --shadow-md: 0 12px 30px rgba(153, 120, 81, 0.12);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: var(--text-dark);
+  background:
+    radial-gradient(circle at top left, rgba(215, 176, 103, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(244, 216, 220, 0.24), transparent 24%),
+    linear-gradient(135deg, #fffdf8 0%, #f8efe6 52%, #f6edf3 100%);
+}
+
+.container {
+  max-width: 1180px;
+  margin: auto;
+  padding: 24px;
+}
+
+h1, h2, h3 {
+  margin-bottom: 14px;
+  color: #2e2217;
+  letter-spacing: 0.01em;
+}
+
+form {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(178, 135, 63, 0.12);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-family: inherit;
+  border-radius: 12px;
+  border: 1px solid rgba(178, 135, 63, 0.2);
+  background: rgba(255, 255, 255, 0.98);
+  color: var(--text-dark);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(215, 176, 103, 0.16);
+}
+
+button {
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #f0d9a2, #e8c7cf);
+  color: #4a3420;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 24px rgba(178, 135, 63, 0.18);
+}
+
+button:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+body.dashboard-layout,
+body.organizer-layout,
+body.pageant-layout,
+body.manage-layout {
+  display: flex;
+}
+
+.sidebar {
+  width: 270px;
+  height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(215, 176, 103, 0.2), transparent 24%),
+    linear-gradient(180deg, rgba(255, 249, 241, 0.98) 0%, rgba(245, 231, 220, 0.98) 100%);
+  color: var(--text-dark);
+  padding: 28px 22px;
+  position: fixed;
+  transition: 0.3s ease;
+  border-right: 1px solid rgba(178, 135, 63, 0.14);
+  box-shadow: 18px 0 40px rgba(140, 108, 72, 0.12);
+}
+
+.sidebar.hidden {
+  transform: translateX(-280px);
+}
+
+.sidebar .logo {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 42px;
+  font-weight: 700;
+  color: #8d5f26;
+  letter-spacing: 0.03em;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  margin: 16px 0;
+}
+
+.sidebar ul li a {
+  text-decoration: none;
+  color: #6c5338;
+  font-size: 16px;
+  display: block;
+  padding: 14px 16px;
+  border-radius: 14px;
+  transition: 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.sidebar ul li a.active,
+.sidebar ul li a:hover {
+  background: linear-gradient(135deg, rgba(240, 217, 162, 0.62), rgba(244, 216, 220, 0.52));
+  color: #5c3e1f;
+  border-color: rgba(178, 135, 63, 0.16);
+}
+
+.sidebar ul li a.logout {
+  color: #b95d67;
+}
+
+.main-content {
+  margin-left: 270px;
+  padding: 40px;
+  width: calc(100% - 270px);
+  transition: 0.3s ease;
+}
+
+.sidebar.hidden ~ .main-content {
+  margin-left: 0;
+  width: 100%;
+}
+
+.menu-btn {
+  font-size: 22px;
+  background: linear-gradient(135deg, rgba(240, 217, 162, 0.5), rgba(244, 216, 220, 0.42));
+  color: #5c4328;
+  border: 1px solid rgba(178, 135, 63, 0.18);
+  padding: 10px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+}
+
+button:not(:disabled):hover,
+.btn:not(:disabled):hover,
+.action-btn:not(:disabled):hover,
+.menu-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(140, 108, 72, 0.18);
+  filter: brightness(1.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+button,
+.btn,
+.action-btn,
+.menu-btn {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}

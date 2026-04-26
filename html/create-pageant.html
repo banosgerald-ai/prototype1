@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Pageant</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="shortcut icon" href="../favicon.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/pageant.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">Pageant System</div>
+        <p class="sidebar-caption">Organizer Workspace</p>
+        <ul>
+            <li><a href="../html/organizer-dashboard.php">Dashboard</a></li>
+            <li><a href="../html/create-pageant.html" class="active" aria-current="page">Create Pageant</a></li>
+            <li><a href="../html/manage-pageants.html">Manage Pageants</a></li>
+            <li><a href="../html/logout.php" class="logout">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+
+        <section class="pageant-shell">
+            <header class="pageant-header">
+                <div class="pageant-header-copy">
+                    <span class="pageant-kicker">Pageant Organizer System</span>
+                    <h1 class="title">Create Pageant</h1>
+                    <p class="subtitle">Set up the event identity, schedule, and venue details before moving into contestant and judging setup.</p>
+                </div>
+                <div class="pageant-header-meta" aria-label="Setup summary">
+                    <div class="meta-chip">
+                        <span class="meta-label">Step</span>
+                        <strong>1 of 4</strong>
+                    </div>
+                    <div class="meta-chip">
+                        <span class="meta-label">Status</span>
+                        <strong>Draft</strong>
+                    </div>
+                </div>
+            </header>
+
+            <section class="pageant-hero">
+            <div class="pageant-hero-copy">
+                <span class="section-badge">Setup Overview</span>
+                <h2 class="hero-title">Build a complete event profile</h2>
+                <p class="hero-text">Use the form below to define the official event name, describe the concept, and specify when and where the pageant will take place.</p>
+            </div>
+                <aside class="pageant-hero-note" aria-labelledby="what-happens-next">
+                    <span class="section-badge section-badge-accent">Workflow</span>
+                    <strong id="what-happens-next">What happens next</strong>
+                    <p>After you create this pageant, the system will guide you to contestant setup so you can continue with judges, criteria, and scoring preparation.</p>
+                    <ul class="next-steps-list">
+                        <li>Save your event details</li>
+                        <li>Add contestants and profiles</li>
+                        <li>Configure judges and scoring criteria</li>
+                    </ul>
+                </aside>
+            </section>
+
+            <div class="form-container">
+                <form id="create-pageant-form">
+                    <section class="form-section-card" aria-labelledby="event-identity-heading">
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-index">01</span>
+                                <h2 id="event-identity-heading">Event Identity</h2>
+                            </div>
+                            <p>Name the pageant clearly and describe the event theme, scope, or purpose.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pageant-name">Pageant Name</label>
+                            <input type="text" id="pageant-name" name="pageant-name" placeholder="Example: Miss Spring Festival 2026" autocomplete="off" required>
+                            <p class="field-note">Use the official title that organizers, judges, and reports will reference.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" name="description" placeholder="Write a short summary of the pageant, theme, or purpose." rows="6" required></textarea>
+                            <p class="field-note">Keep this concise and professional. This helps identify the event during setup and reporting.</p>
+                        </div>
+                    </section>
+
+                    <section class="form-section-card" aria-labelledby="schedule-venue-heading">
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-index">02</span>
+                                <h2 id="schedule-venue-heading">Schedule and Venue</h2>
+                            </div>
+                            <p>Capture the confirmed event date, start time, and location details.</p>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="event-date">Event Date</label>
+                                <input type="date" id="event-date" name="event-date" required>
+                                <p class="field-note">Choose the official event date. Only today or later should be accepted.</p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="event-time">Event Time</label>
+                                <input type="time" id="event-time" name="event-time" required>
+                                <p class="field-note">Use the announced start time for the live program.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" placeholder="Venue, city, or event hall" autocomplete="street-address" required>
+                            <p class="field-note">Enter the venue name and city so organizers and judges can confirm the event site easily.</p>
+                        </div>
+                    </section>
+
+                    <section class="form-section-card" aria-labelledby="banner-heading">
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-index">03</span>
+                                <h2 id="banner-heading">Banner Image</h2>
+                            </div>
+                            <p>Upload an optional banner so the pageant has a visual identity in your lists and dashboard.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="banner">Pageant Banner</label>
+                            <input type="file" id="banner" name="banner" accept="image/*">
+                            <p class="field-note">Choose a JPG, PNG, or WEBP image to represent the pageant. You can leave this empty if you want to add it later.</p>
+                        </div>
+                    </section>
+
+                    <div class="form-actions">
+                        <div class="form-actions-copy">
+                            <strong>Ready to continue?</strong>
+                            <p>Creating this pageant saves the event and opens the next setup step.</p>
+                        </div>
+                        <button type="submit" class="action-btn">Create Pageant</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/pageant.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

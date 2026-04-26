@@ -1,0 +1,323 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --auth-bg:
+    radial-gradient(circle at top left, rgba(240, 217, 162, 0.34), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(244, 216, 220, 0.28), transparent 24%),
+    linear-gradient(135deg, #fffdf8 0%, #f7eee5 56%, #f7edf2 100%);
+  --auth-card-bg: rgba(255, 255, 255, 0.92);
+  --auth-card-border: rgba(178, 135, 63, 0.14);
+  --auth-card-shadow: 0 20px 44px rgba(140, 108, 72, 0.12);
+  --auth-text: #1d1815;
+  --auth-muted: #6f5d49;
+  --auth-accent: #8f6a32;
+  --auth-input-border: rgba(178, 135, 63, 0.18);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body.auth-page {
+  margin: 0;
+  background: var(--auth-bg);
+  color: var(--auth-text);
+  overflow-x: hidden;
+}
+
+.auth-shell {
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.auth-shell > .container {
+  width: 100%;
+}
+
+body.force-mobile-auth .auth-shell {
+  padding: 10px;
+}
+
+body.force-mobile-auth .auth-shell > .container {
+  max-width: 100% !important;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+body.force-mobile-auth .auth-shell .row {
+  --bs-gutter-x: 0;
+}
+
+body.force-mobile-auth .auth-shell [class*="col-"] {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+body.force-mobile-auth .auth-card,
+body.force-mobile-auth .auth-helper-card {
+  width: calc(100vw - 20px);
+  max-width: none;
+  margin-inline: auto;
+  border-radius: 22px;
+}
+
+body.force-mobile-auth .auth-card .card-body,
+body.force-mobile-auth .auth-helper-card .card-body {
+  padding: 1.25rem;
+}
+
+body.force-mobile-auth .auth-title {
+  font-size: 2.1rem;
+}
+
+body.force-mobile-auth .auth-subtitle,
+body.force-mobile-auth .auth-footer-copy {
+  font-size: 0.92rem;
+}
+
+.auth-panel-wrap {
+  width: 100%;
+}
+
+.auth-card {
+  border: 1px solid var(--auth-card-border);
+  border-radius: 28px;
+  background: var(--auth-card-bg);
+  box-shadow: var(--auth-card-shadow);
+  backdrop-filter: blur(6px);
+}
+
+.auth-card .card-body {
+  padding: 2rem;
+}
+
+.auth-title {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  line-height: 1.05;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  color: var(--auth-text);
+}
+
+.auth-subtitle {
+  color: var(--auth-muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.auth-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--auth-text);
+  margin-bottom: 0.45rem;
+}
+
+.auth-control,
+.auth-btn {
+  min-height: 52px;
+  border-radius: 16px;
+}
+
+.auth-control {
+  border: 1px solid var(--auth-input-border);
+  background: rgba(255, 255, 255, 0.92);
+  padding-inline: 1rem;
+}
+
+.auth-control:focus {
+  border-color: rgba(185, 133, 55, 0.45);
+  box-shadow: 0 0 0 0.25rem rgba(215, 176, 103, 0.15);
+}
+
+.auth-btn {
+  border: 0;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #f0d9a2, #e8c7cf);
+  color: #4a3420;
+  box-shadow: 0 12px 24px rgba(178, 135, 63, 0.16);
+}
+
+.auth-btn:hover,
+.auth-btn:focus {
+  color: #4a3420;
+  filter: brightness(1.03);
+}
+
+.auth-btn:disabled {
+  opacity: 0.74;
+  box-shadow: none;
+}
+
+.auth-link-btn {
+  border: 0;
+  background: transparent;
+  color: var(--auth-accent);
+  font-weight: 700;
+  padding: 0.35rem 0.5rem;
+}
+
+.auth-link-btn:not(:disabled):hover,
+.auth-link-btn:not(:disabled):focus {
+  text-decoration: underline;
+}
+
+.auth-link-btn:disabled {
+  color: var(--auth-muted);
+  cursor: not-allowed;
+  opacity: 0.82;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--auth-muted);
+  font-size: 0.92rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(178, 135, 63, 0.18);
+}
+
+.auth-footer-copy {
+  color: var(--auth-muted);
+  font-size: 0.95rem;
+}
+
+.auth-footer-copy a {
+  color: var(--auth-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-footer-copy a:hover {
+  text-decoration: underline;
+}
+
+.auth-helper-card {
+  border: 1px solid rgba(178, 135, 63, 0.14);
+  border-radius: 28px;
+  background: rgba(255, 250, 243, 0.72);
+  box-shadow: 0 18px 36px rgba(140, 108, 72, 0.08);
+}
+
+.auth-helper-card .card-body {
+  padding: 2rem;
+}
+
+.auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(240, 217, 162, 0.32);
+  color: var(--auth-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.auth-feature-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--auth-muted);
+}
+
+.auth-feature-list li + li {
+  margin-top: 0.55rem;
+}
+
+.auth-page .toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--auth-accent);
+}
+
+.auth-page button.is-loading::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 0.6rem;
+  vertical-align: -0.15rem;
+  border: 2px solid rgba(74, 52, 32, 0.25);
+  border-top-color: #4a3420;
+  border-radius: 50%;
+  animation: auth-spin 0.7s linear infinite;
+}
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .auth-shell {
+    padding: 14px;
+  }
+
+  .auth-shell > .container {
+    max-width: 100% !important;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .auth-shell .row {
+    --bs-gutter-x: 0;
+  }
+
+  .auth-shell [class*="col-"] {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .auth-card .card-body,
+  .auth-helper-card .card-body {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .auth-shell {
+    padding: 10px;
+  }
+
+  .auth-card,
+  .auth-helper-card {
+    border-radius: 22px;
+    width: calc(100vw - 20px);
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  .auth-card .card-body,
+  .auth-helper-card .card-body {
+    padding: 1.25rem;
+  }
+
+  .auth-title {
+    font-size: 2.1rem;
+  }
+
+  .auth-subtitle,
+  .auth-footer-copy {
+    font-size: 0.92rem;
+  }
+}

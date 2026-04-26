@@ -1,0 +1,39 @@
+.auth-notice {
+  display: none;
+  border-radius: 16px;
+  padding: 13px 15px;
+  margin-top: 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.45;
+  border: 1px solid transparent;
+  backdrop-filter: blur(4px);
+}
+
+.auth-notice.show {
+  display: block;
+}
+
+.auth-notice.success {
+  background: #e7f7ed;
+  color: #11633a;
+  border-color: #8bd6a8;
+}
+
+.auth-notice.error {
+  background: #fde8e8;
+  color: #9f1c1c;
+  border-color: #f0a3a3;
+}
+
+.auth-notice.warning {
+  background: #fff4cf;
+  color: #7a4f05;
+  border-color: #e4bd55;
+}
+
+.auth-notice.info {
+  background: #eaf1ff;
+  color: #254c8f;
+  border-color: #9bb8eb;
+}

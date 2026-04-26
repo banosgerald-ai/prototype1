@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Pageants</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="shortcut icon" href="../favicon.svg">
+
+  <!-- GLOBAL STYLES -->
+  <link rel="stylesheet" href="../css/main.css">
+
+  <!-- SIDEBAR / LAYOUT -->
+  <link rel="stylesheet" href="../css/dashboard.css">
+
+  <!-- PAGEANT STYLES -->
+  <link rel="stylesheet" href="../css/pageant.css">
+  <style>
+    .manage-pageants-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin: 0 0 20px;
+    }
+
+    .archive-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 106, 47, 0.28);
+      background: linear-gradient(180deg, #fffdfa 0%, #f7efe3 100%);
+      color: var(--accent-strong);
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .archive-link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      filter: brightness(1.02);
+      color: var(--accent-strong);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2 class="logo">PageantSys</h2>
+    <ul>
+      <li><a href="organizer-dashboard.php">Dashboard</a></li>
+      <li><a href="create-pageant.html">Create Pageant</a></li>
+      <li><a href="manage-pageants.html" class="active">Manage Pageants</a></li>
+      <li><a href="logout.php" class="logout">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content manage-pageants-page">
+
+    <!-- BURGER BUTTON -->
+    <button id="menuBtn" class="menu-btn">&#9776;</button>
+
+    <h1 class="title">Manage Pageants</h1>
+    <p class="subtitle">View and manage all your created pageants.</p>
+
+    <div class="manage-pageants-toolbar">
+      <a class="archive-link-btn" href="archive-pageants.html">View Archived Pageants</a>
+    </div>
+
+    <!-- TABLE WRAPPER -->
+    <div class="table-container manage-table-shell">
+      <table class="manage-pageants-table">
+        <thead>
+          <tr>
+            <th>Banner</th>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="pageantTableBody">
+          <tr class="empty-row">
+            <td colspan="5">No pageants created yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="../js/main.js"></script>
+  <script src="../js/pageant.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

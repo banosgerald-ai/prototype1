@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formal Gold Ribbon Certificate</title>
+  <style>
+    @page { size: A4 landscape; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1123px; height: 794px; overflow: hidden; background: #efe4bf; font-family: Georgia, "Times New Roman", serif; color: #1f170f; }
+    body { display: flex; align-items: center; justify-content: center; }
+    .certificate { position: relative; width: 1123px; height: 794px; overflow: hidden; background: radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.64), transparent 38%), radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.34), transparent 24%), linear-gradient(180deg, #efd27a 0, #fff8e3 16%, #fbf3d8 50%, #ead388 100%); }
+    .certificate::before, .certificate::after { content: ""; position: absolute; inset: 18px; border: 3px solid rgba(167, 122, 28, 0.68); pointer-events: none; }
+    .certificate::after { inset: 34px; border-width: 1px; border-color: rgba(188, 151, 63, 0.8); }
+    .pattern { position: absolute; inset: 0; background: radial-gradient(circle at 22% 32%, rgba(193, 159, 81, 0.08), transparent 18%), radial-gradient(circle at 75% 22%, rgba(193, 159, 81, 0.06), transparent 20%), repeating-radial-gradient(circle at 25% 50%, rgba(190, 157, 82, 0.05) 0 1px, transparent 1px 24px); pointer-events: none; }
+    .ribbon { position: absolute; width: 270px; height: 30px; background: linear-gradient(90deg, rgba(148, 148, 148, 0.95), rgba(244, 244, 244, 0.98), rgba(155, 155, 155, 0.95)); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16); pointer-events: none; }
+    .ribbon--top-left { top: 36px; left: -56px; transform: rotate(-39deg); }
+    .ribbon--bottom-right { right: -56px; bottom: 74px; transform: rotate(-39deg); }
+    .corner-mark { position: absolute; width: 120px; height: 120px; color: #b98d33; font-size: 54px; line-height: 1; font-weight: 700; pointer-events: none; }
+    .corner-mark--tl { top: 28px; left: 34px; }
+    .corner-mark--tr { top: 28px; right: 34px; transform: scaleX(-1); }
+    .corner-mark--bl { bottom: 28px; left: 34px; transform: scaleY(-1); }
+    .corner-mark--br { bottom: 28px; right: 34px; transform: scale(-1); }
+    .content { position: absolute; inset: 56px 94px 54px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .crest { margin-top: 8px; color: #c09334; font-size: 42px; line-height: 1; }
+    .title { margin: 12px 0 0; font-size: 58px; line-height: 0.95; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+    .presented { margin-top: 18px; font-size: 27px; font-style: italic; }
+    .name-card { width: 76%; min-height: 78px; margin-top: 16px; background: rgba(255, 255, 255, 0.93); border-bottom: 3px solid rgba(189, 153, 68, 0.86); display: flex; align-items: center; justify-content: center; padding: 18px 34px; }
+    .name { margin: 0; max-width: 100%; font-size: 52px; line-height: 1; font-style: italic; font-weight: 500; white-space: nowrap; overflow: hidden; }
+    .subtitle { margin-top: 13px; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .citation { width: 82%; min-height: 74px; margin-top: 12px; font-size: 17px; line-height: 1.58; font-style: italic; word-break: break-word; overflow-wrap: anywhere; }
+    .footer { width: 100%; margin-top: auto; padding: 0 42px 6px; display: flex; justify-content: space-between; gap: 30px; }
+    .footer-block { width: 31%; text-align: center; }
+    .footer-line { min-height: 48px; padding: 0 12px 10px; border-bottom: 2px solid rgba(146, 109, 29, 0.84); font-size: 23px; font-style: italic; word-break: break-word; overflow-wrap: anywhere; }
+    .footer-label { margin-top: 10px; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .gov-header { line-height: 1.3; color: #24190f; }
+    .gov-main { margin-top: 3px; font-size: 19px; font-weight: 800; text-transform: uppercase; }
+    .gov-office { margin-top: 4px; font-size: 16px; font-style: italic; }
+    .event-title { margin-top: 9px; font-size: 20px; font-weight: 800; text-transform: uppercase; }
+    .event-highlight { min-height: 18px; margin-top: 3px; font-size: 16px; font-style: italic; }
+    .given-line { width: 86%; margin-top: 10px; font-size: 15px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="certificate">
+    <div class="pattern"></div>
+    <div class="ribbon ribbon--top-left"></div>
+    <div class="ribbon ribbon--bottom-right"></div>
+    <div class="corner-mark corner-mark--tl">?</div>
+    <div class="corner-mark corner-mark--tr">?</div>
+    <div class="corner-mark corner-mark--bl">?</div>
+    <div class="corner-mark corner-mark--br">?</div>
+    <div class="content">
+      <div class="gov-header">
+        <div>Republic of the Philippines</div>
+        <div>Province of {{province}}</div>
+        <div class="gov-main">Municipality of {{municipality}}</div>
+        <div class="gov-office">{{office}}</div>
+      </div>
+      <div class="crest">?</div>
+      <div class="title">Certificate<br>of Appreciation</div>
+      <div class="presented">is proudly presented to</div>
+      <div class="name-card"><p class="name">{{name}}</p></div>
+      <div class="subtitle">in grateful recognition and sincere appreciation for serving as a<br>Member of the Board of Judges</div>
+      <div class="event-title">during the {{pageant}}</div>
+      <div class="event-highlight">{{eventHighlightLine}}</div>
+      <div class="citation">{{citation}}</div>
+      <div class="given-line">{{givenLine}}</div>
+      <div class="footer">
+        <div class="footer-block">
+          <div class="footer-line">{{chairpersonName}}</div>
+          <div class="footer-label">Pageant Committee Chairperson</div>
+        </div>
+        <div class="footer-block">
+          <div class="footer-line">{{tourismOfficerName}}</div>
+          <div class="footer-label">Tourism Officer</div>
+        </div>
+        <div class="footer-block">
+          <div class="footer-line">{{mayorName}}</div>
+          <div class="footer-label">Municipal Mayor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function fitCertificateName() {
+      const nameElement = document.querySelector('.name');
+      if (!nameElement) {
+        return;
+      }
+
+      const maxFontSize = parseFloat(window.getComputedStyle(nameElement).fontSize) || 64;
+      const minFontSize = 22;
+      let fontSize = maxFontSize;
+
+      nameElement.style.fontSize = maxFontSize + 'px';
+
+      while (fontSize > minFontSize && nameElement.scrollWidth > nameElement.clientWidth) {
+        fontSize -= 1;
+        nameElement.style.fontSize = fontSize + 'px';
+      }
+    }());
+  </script></body>
+</html>

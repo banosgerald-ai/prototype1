@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Classic Certificate</title>
+  <style>
+    @page { size: A4 landscape; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1123px; height: 794px; overflow: hidden; background: #e9e0b8; font-family: Georgia, "Times New Roman", serif; color: #17120c; }
+    body { display: flex; align-items: center; justify-content: center; }
+    .certificate { position: relative; width: 1123px; height: 794px; overflow: hidden; background: radial-gradient(circle at 15% 25%, rgba(166, 144, 72, 0.08) 0 2px, transparent 2px 22px), radial-gradient(circle at 78% 58%, rgba(166, 144, 72, 0.08) 0 2px, transparent 2px 26px), radial-gradient(circle at center, rgba(255, 248, 223, 0.85), rgba(242, 232, 188, 0.95)), linear-gradient(180deg, #f0e7c8, #ece0b2 48%, #e2d19a); background-size: 120px 120px, 160px 160px, auto, auto; }
+    .frame, .frame-inner, .frame-fine { position: absolute; inset: 16px; border: 3px solid rgba(132, 113, 46, 0.72); pointer-events: none; }
+    .frame-inner { inset: 28px; border-width: 2px; border-color: rgba(158, 135, 63, 0.72); }
+    .frame-fine { inset: 38px; border-width: 1px; border-color: rgba(190, 168, 97, 0.7); }
+    .corner { position: absolute; width: 118px; height: 118px; border-color: #a98a38; pointer-events: none; }
+    .corner::before, .corner::after { content: ""; position: absolute; border-radius: 50%; border: 2px solid rgba(169, 138, 56, 0.7); }
+    .corner--tl { top: 24px; left: 24px; border-top: 4px solid #a98a38; border-left: 4px solid #a98a38; border-top-left-radius: 20px; }
+    .corner--tr { top: 24px; right: 24px; border-top: 4px solid #a98a38; border-right: 4px solid #a98a38; border-top-right-radius: 20px; }
+    .corner--bl { bottom: 24px; left: 24px; border-bottom: 4px solid #a98a38; border-left: 4px solid #a98a38; border-bottom-left-radius: 20px; }
+    .corner--br { bottom: 24px; right: 24px; border-bottom: 4px solid #a98a38; border-right: 4px solid #a98a38; border-bottom-right-radius: 20px; }
+    .corner::before { width: 46px; height: 46px; top: 16px; left: 16px; }
+    .corner::after { width: 76px; height: 76px; top: 4px; left: 4px; }
+    .content { position: absolute; inset: 52px 92px 46px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .top-meta { width: 100%; display: grid; grid-template-columns: 150px 1fr 150px; align-items: start; gap: 22px; }
+    .logo-ring { width: 116px; height: 116px; margin: 0 auto; border: 4px dashed #2f3f55; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #d95f37; background: rgba(255, 255, 255, 0.45); }
+    .institution { padding-top: 2px; line-height: 1.24; color: #19130d; }
+    .institution-small { font-size: 15px; }
+    .institution-main { margin-top: 4px; font-size: 18px; font-weight: 700; text-transform: uppercase; }
+    .institution-school { margin-top: 6px; font-size: 23px; font-weight: 700; text-transform: uppercase; }
+    .institution-address { margin-top: 2px; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+    .presented { margin-top: 14px; font-size: 18px; }
+    .title { margin: 10px 0 0; font-family: "Trebuchet MS", Arial, sans-serif; font-size: 56px; line-height: 0.96; font-weight: 900; letter-spacing: 0.01em; color: #0f0e0a; text-shadow: 0 3px 0 rgba(255, 255, 255, 0.6), 0 5px 8px rgba(0, 0, 0, 0.14); }
+    .to-line { margin-top: 18px; font-size: 19px; font-style: italic; }
+    .name { width: 73%; margin: 12px 0 0; padding-bottom: 8px; border-bottom: 3px solid rgba(30, 25, 19, 0.92); font-size: 46px; line-height: 1; font-weight: 800; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+    .subtitle { margin-top: 12px; font-size: 20px; font-style: italic; font-weight: 700; letter-spacing: 0.02em; }
+    .citation { width: 84%; margin-top: 12px; font-size: 16px; line-height: 1.48; font-style: italic; word-break: break-word; overflow-wrap: anywhere; }
+    .footer { width: 100%; margin-top: auto; padding: 0 40px 10px; display: flex; justify-content: space-between; gap: 30px; }
+    .footer-block { width: 31%; text-align: center; }
+    .footer-line { min-height: 44px; padding: 0 8px 8px; border-bottom: 2px solid rgba(28, 23, 15, 0.9); font-size: 23px; font-weight: 700; word-break: break-word; overflow-wrap: anywhere; }
+    .footer-label { margin-top: 10px; font-size: 16px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .gov-header { line-height: 1.3; color: #24190f; }
+    .gov-main { margin-top: 3px; font-size: 19px; font-weight: 800; text-transform: uppercase; }
+    .gov-office { margin-top: 4px; font-size: 16px; font-style: italic; }
+    .event-title { margin-top: 9px; font-size: 20px; font-weight: 800; text-transform: uppercase; }
+    .event-highlight { min-height: 18px; margin-top: 3px; font-size: 16px; font-style: italic; }
+    .given-line { width: 86%; margin-top: 10px; font-size: 15px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="certificate">
+    <div class="frame"></div>
+    <div class="frame-inner"></div>
+    <div class="frame-fine"></div>
+    <div class="corner corner--tl"></div>
+    <div class="corner corner--tr"></div>
+    <div class="corner corner--bl"></div>
+    <div class="corner corner--br"></div>
+    <div class="content">
+      <div class="top-meta">
+        <div class="logo-ring">INSERT LOGO</div>
+        <div class="institution gov-header">
+          <div class="institution-small">Republic of the Philippines</div>
+          <div class="institution-small">Province of {{province}}</div>
+          <div class="institution-main">Municipality of {{municipality}}</div>
+          <div class="gov-office">{{office}}</div>
+        </div>
+        <div class="logo-ring">INSERT LOGO</div>
+      </div>
+      <div class="presented">This</div>
+      <div class="title">Certificate of Appreciation</div>
+      <div class="to-line">is proudly presented to</div>
+      <div class="name">{{name}}</div>
+      <div class="subtitle">in grateful recognition and sincere appreciation for serving as a<br>Member of the Board of Judges</div>
+      <div class="event-title">during the {{pageant}}</div>
+      <div class="event-highlight">{{eventHighlightLine}}</div>
+      <div class="citation">{{citation}}</div>
+      <div class="given-line">{{givenLine}}</div>
+      <div class="footer">
+        <div class="footer-block">
+          <div class="footer-line">{{chairpersonName}}</div>
+          <div class="footer-label">Pageant Committee Chairperson</div>
+        </div>
+        <div class="footer-block">
+          <div class="footer-line">{{tourismOfficerName}}</div>
+          <div class="footer-label">Tourism Officer</div>
+        </div>
+        <div class="footer-block">
+          <div class="footer-line">{{mayorName}}</div>
+          <div class="footer-label">Municipal Mayor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function fitCertificateName() {
+      const nameElement = document.querySelector('.name');
+      if (!nameElement) {
+        return;
+      }
+
+      const maxFontSize = parseFloat(window.getComputedStyle(nameElement).fontSize) || 64;
+      const minFontSize = 22;
+      let fontSize = maxFontSize;
+
+      nameElement.style.fontSize = maxFontSize + 'px';
+
+      while (fontSize > minFontSize && nameElement.scrollWidth > nameElement.clientWidth) {
+        fontSize -= 1;
+        nameElement.style.fontSize = fontSize + 'px';
+      }
+    }());
+  </script></body>
+</html>
